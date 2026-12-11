@@ -42,10 +42,10 @@ jobs:
         # the site lives under /<repo>/ on GitHub Pages; base_path makes the 404 page link correctly
         run: BASE_PATH="${{ steps.pages.outputs.base_path }}/" node src/build.mjs
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           # only the built site, not the sources
           path: 'docs'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
