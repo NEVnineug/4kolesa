@@ -32,12 +32,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build site
+        # the site lives under /<repo>/ on GitHub Pages; base_path makes the 404 page link correctly
+        run: BASE_PATH="${{ steps.pages.outputs.base_path }}/" node src/build.mjs
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          # only the built site, not the sources
+          path: 'docs'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

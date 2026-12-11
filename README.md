@@ -37,6 +37,12 @@ BASE_PATH=/4kolesa/ node src/build.mjs
 
 Усі інші посилання відносні, тож сайт працює з будь-якої адреси.
 
+### GitHub Pages
+
+Workflow `.github/workflows/static.yml` при кожному пуші в гілку збирає сайт (з правильним `BASE_PATH`)
+і публікує папку `docs/`. У налаштуваннях репозиторію (Settings → Pages → Build and deployment → Source)
+має бути вибрано **GitHub Actions**.
+
 ## Оновлення каталогу
 
 Каталог — знімок станом на дату збору. Щоб оновити авто, товари й статті:

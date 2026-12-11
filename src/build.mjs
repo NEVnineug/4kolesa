@@ -1,6 +1,7 @@
 // Static site generator for the 4Колеса redesign.
 //   node src/build.mjs            -> builds into ./docs
 //   BASE_PATH=/4kolesa/ node ...  -> base path used only by the 404 page
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadCars, loadProducts, loadBlog } from './lib/data.mjs';
@@ -15,7 +16,12 @@ import { tradeInPage, contactsPage, premiumPage, blogPage, postPage, privacyPage
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(ROOT, 'docs');
 const BASE = process.env.BASE_PATH || '/';
-globalThis.BUILD_ID = Date.now().toString(36);
+// asset version = hash of CSS/JS contents, so rebuilding unchanged sources gives identical output
+globalThis.BUILD_ID = (() => {
+  const h = crypto.createHash('sha1');
+  for (const d of ['src/assets/css', 'src/assets/js']) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) h.update(fs.readFileSync(path.join(ROOT, d, f)));
+  return h.digest('hex').slice(0, 8);
+})();
 
 fs.rmSync(OUT, { recursive: true, force: true });
 const minify = (h) => h.replace(/>\s*\n\s*</g, '>\n<').replace(/\n{2,}/g, '\n').replace(/[ \t]{2,}/g, ' ');
